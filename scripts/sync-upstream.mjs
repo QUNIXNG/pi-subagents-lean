@@ -168,7 +168,7 @@ async function updateFiles(dir, ver, leanTok, upTools, upTok) {
     return JSON.stringify(j, null, 2) + '\n';
   });
 
-  for (const name of ['README.md', 'README_zh-CN.md']) {
+  for (const name of ['README.md', 'README.en.md']) {
     const p = `${dir}/${name}`;
     if (!(await fs.stat(p).catch(() => null))) continue;
     await patch(p, (s) => {

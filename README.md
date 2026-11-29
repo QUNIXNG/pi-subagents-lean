@@ -1,119 +1,110 @@
 # pi-subagents-lean (upstream 0.26.3)
 
 <!-- token-benchmark:summary:start -->
-> **Token benchmark: Lean 276, upstream `@tintinweb/pi-subagents@0.26.3` 8,936 — 96.9% fewer.**
+> **Token 基准：Lean 276，上游 `@tintinweb/pi-subagents@0.26.3` 8,936 — 少 96.9%。**
 <!-- token-benchmark:summary:end -->
-> Fork of [kunkun9527/pi-subagents-lean](https://github.com/kunkun9527/pi-subagents-lean), re-pinned to upstream `@tintinweb/pi-subagents` **0.26.3** and re-measured. Upstream author's full setup: [my-lean-pi-setup](https://github.com/kunkun9527/my-lean-pi-setup).
 
-[简体中文](README_zh-CN.md)
+[English](README.en.md)
 
-A lightweight Pi wrapper for [`@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents). It preserves the full upstream subagent engine while condensing all agent operations into a single, compact tool schema.
+给 [`@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents) 的一层轻量外壳。上游子代理引擎完整保留——发现、启动、后台执行、取结果、干预（steer）、生命周期处理都不动——只把所有代理操作压成一个紧凑的工具 schema。
 
-## Context Footprint Benchmark
+## 上下文开销基准
 
 <!-- token-benchmark:benchmark:start -->
-With only this extension enabled, its recurring model-facing initialization contribution is:
+只启用这个扩展时，它每轮模型可见的初始化贡献：
 
-| Variant | Tool and prompt contribution | Total |
-| --- | --- | ---: |
+| 变体 | 工具与提示词贡献 | 合计 |
+|---|---|---:|
 | Lean `pi-subagents-lean@0.26.3` | `subagent` (276) | **276** |
-| Upstream `@tintinweb/pi-subagents@0.26.3` | `Agent` (2,550) + `SubagentWorkflow` (6,020) + `get_subagent_result` (183) + `steer_subagent` (183) | **8,936** |
+| 上游 `@tintinweb/pi-subagents@0.26.3` | `Agent` (2,550) + `SubagentWorkflow` (6,020) + `get_subagent_result` (183) + `steer_subagent` (183) | **8,936** |
 
-This saves **8,660 tokens (96.9%)**.
-Measured with Pi 1.5.2 in separate temporary processes with empty working directories and configuration. Built-in tools, skills, context files, session history, user messages, unrelated extensions, runtime UI, and slash commands are excluded; `before_agent_start` additions are included. Tokens are a fixed character-proxy estimate using `ceil(characters / 4)`, not provider tokenizer billing.
+省 **8,660 token（96.9%）**。
+
+测量条件：Pi 1.5.2，独立临时进程、空工作目录与空配置。不含内置工具、技能、上下文文件、会话历史、用户消息、其他扩展、运行时 UI 与斜杠命令；含 `before_agent_start` 追加的内容。Token 是按 `ceil(字符数 / 4)` 的固定字符代理估算，不是供应商分词器账单值。
 <!-- token-benchmark:benchmark:end -->
 
-## Core Features
+## 核心特性
 
-* Full upstream runtime: Keeps agent discovery, spawning, background execution, result retrieval, steering, and lifecycle handling untouched.
-* Unified tool interface: Combines `Agent`, `get_subagent_result`, and `steer_subagent` under one `subagent` tool.
-* Advanced options on demand: Detailed parameters and schemas remain accessible via `help` and JSON inputs without cluttering the default prompt.
-* Available agent names: `subagent_type` shows the enabled types captured at extension startup. Reload the extension after changing agent definitions/settings; if the upstream description format is unrecognized, use `help` with `input: "run"`.
+- **完整上游运行时**：代理发现、启动、后台执行、结果获取、干预、生命周期处理全部原样保留。
+- **统一工具入口**：`Agent`、`get_subagent_result`、`steer_subagent` 三个工具合并为一个 `subagent`。
+- **高级选项按需取**：详细参数与 schema 留在 `help` 和 `input` 里，默认提示里不占地方。
+- **可用代理名可见**：`subagent_type` 会给出扩展启动时捕获的已启用类型。改了代理定义或设置后需要重载扩展；如果上游描述格式无法识别，用 `help` 配合 `input: "run"` 查。
 
-This package does not strip down or rewrite the underlying engine; it only slims down the prompt footprint exposed to the model.
+这个包不裁剪、不改写底层引擎，只压瘦暴露给模型的提示占用。
 
-## Installation
+## 安装
 
 ```bash
 pi install git:github.com/QUNIXNG/pi-subagents-lean
 ```
 
-Do not load this alongside another `pi-subagents` wrapper to avoid registering duplicate tools.
+不要和其他 `pi-subagents` 外壳同时加载，否则同一个工具会注册两遍。
 
-## Usage
+## 用法
 
-The model interacts with a single tool:
+模型只面对一个工具：
 
 ```text
 subagent
 ```
 
-Supported operations include `run`, `result`, `steer`, `workflow`, and `help`.
+支持的操作：`run`、`result`、`steer`、`workflow`、`help`。
 
 ```json
 {
   "op": "run",
-  "prompt": "Find the implementation of the cache key.",
-  "description": "Locate cache key",
+  "prompt": "找出缓存键的实现。",
+  "description": "定位缓存键",
   "subagent_type": "Explore",
   "run_in_background": true
 }
 ```
 
-* Use `result` with `agent_id` to retrieve output from a finished task.
-* Use `steer` with `agent_id` and `message` to redirect a running agent.
-* Use `help` to inspect advanced upstream parameters when needed.
-* If a call omits `op`, it is inferred only when unambiguous: `prompt` or `subagent_type` means `run`; `agent_id` means `result`, or `steer` when `message` is also present. Calls mixing both signals are left for validation.
-* If `input` is passed as an object instead of a JSON string, it is serialized automatically.
+- `result` 配 `agent_id` 取已完成任务的输出。
+- `steer` 配 `agent_id` 与 `message` 改正在跑的方向。
+- `help` 查上游的高级参数。
+- 省略 `op` 时只在无歧义的情况下推断：有 `prompt` 或 `subagent_type` 当 `run`；有 `agent_id` 当 `result`，若同时有 `message` 则当 `steer`。两种信号混在一起就交给校验去拒。
+- `input` 传对象而不是 JSON 字符串时，会自动序列化。
 
-## Important: Review Your Agent Definitions
+## 注意：先检查你的代理定义
 
-The upstream runtime automatically discovers built-in and custom agents across global, workspace, and project directories. This repository does not package your private agents, sessions, or memory, but it intentionally preserves that discovery mechanism.
+上游运行时会自动发现全局、工作区、项目目录下的内置与自定义代理。本仓库不打包你的私有代理、会话或记忆，但**有意保留**了这套发现机制。
 
-After installation:
+装完之后：
 
-1. Review all discovered agent definitions and make sure each `model` field points to a model available in your environment.
-2. Remove any agent types you do not need.
-3. Adjust prompts, tools, and extension allowlists to match your workflow.
-4. Check for naming collisions: a custom agent with the same name can override a built-in type depending on discovery precedence.
+1. 过一遍发现到的代理定义，确认每个 `model` 字段指向你环境里真实可用的模型；
+2. 删掉不需要的代理类型；
+3. 按自己的工作流调整提示词、工具与扩展白名单；
+4. 检查重名：自定义代理与内置类型同名时，按发现优先级可能互相覆盖。
 
-The upstream package includes built-in `general-purpose`, `Explore`, and `Plan` types. Your environment may load additional custom definitions.
+上游自带 `general-purpose`、`Explore`、`Plan` 三种类型；你的环境可能还会加载额外的自定义定义。
 
-## Why 0.23.1 and not 0.22.1
+## 版本
 
-The upstream 0.23.x line carries fixes that matter in practice, so this fork moves off the 0.22.1 pin:
+上游运行时钉在 `@tintinweb/pi-subagents@0.26.3`，要求 Pi 1.1.0 或更新。
 
-* **The built-in `Explore` inherits the session's model** instead of the hard-coded `anthropic/claude-haiku-4-5`. On a session whose provider is not Anthropic, the old pin resolved `haiku` through whatever provider had a key — or failed outright.
-* **`get_subagent_result` and `resume` keep working after an agent record is evicted or after a reload.** Before, about ten minutes after an agent finished, the tool answered `Agent not found` while the completion notification still pointed at it.
-* `tools:` accepts [Claude Code tool names](https://github.com/tintinweb/pi-subagents) (`Read`, `Glob`, `Bash`) and bare `mcp__<server>__<tool>` entries now narrow MCP tools instead of being dropped.
-* Workflow completion counts agents rather than progress events, so a finished run no longer reads as running.
-
-0.23.1 additionally renders tool calls in the conversation viewer the way pi's own transcript does, and resolves a finished agent by handle after a reload.
-
-The facade itself needed no change for the bump: it looks upstream's tools up by name (`Agent`, `get_subagent_result`, `steer_subagent`, `SubagentWorkflow`), and those names are unchanged.
-
-## Versions
-
-Upstream runtime is pinned to `@tintinweb/pi-subagents@0.26.3`, which requires Pi 1.1.0 or newer.
-
-## Development
+## 开发
 
 ```bash
 npm ci
 npm run check
 ```
 
-### Bumping the upstream
+### 升级上游
 
-When `@tintinweb/pi-subagents` releases, one script bumps the pin, re-measures both sides and updates the numbers in this README:
+`@tintinweb/pi-subagents` 发新版后，一个脚本就能完成改钉版本、重测两边、改写本文档里的数字：
 
 ```bash
-npm run sync-upstream                 # report only: versions, per-tool tokens, saving
-npm run sync-upstream -- --to 0.24.0  # install the new upstream, re-measure, rewrite package.json + both READMEs
+npm run sync-upstream                 # 只报告：版本、每个工具的 token、省下的量
+npm run sync-upstream -- --to 0.24.0  # 装新版、重测、改写 package.json 与中英两份 README
 ```
 
-It never runs git commands: commit, tag and release stay manual. If the script reports `lean should register exactly one subagent tool`, upstream renamed a tool — update the name lookup in `index.ts` first.
+它不跑任何 git 命令：提交、打 tag、发 Release 仍由人工完成。若脚本报 `lean should register exactly one subagent tool`，说明上游改了工具名，先去改 `index.ts` 里的名字查找。
 
-## License
+## 许可
 
-MIT. This project wraps the MIT-licensed [`@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents).
+MIT。本项目包装的 [`@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents) 亦为 MIT。
+
+## 上游与本仓库的关系
+
+本仓库 fork 自 [kunkun9527/pi-subagents-lean](https://github.com/kunkun9527/pi-subagents-lean)，在其基础上跟随上游重新钉版本并更新仓库元数据（owner 改名）。外壳设计、测量方法与 `sync-upstream.mjs` 均出自上游作者。

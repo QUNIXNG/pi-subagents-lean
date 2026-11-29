@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.26.4] - 2026-11-29
+
+Documentation only. The pin, the facade, and the tool surface are unchanged.
+
+- `README.md` is now the Chinese main document and `README.en.md` the English edition, matching the layout used across this account; the old English `README.md` and duplicate `README_zh-CN.md` are merged into that pair and `README_zh-CN.md` is removed.
+- `scripts/sync-upstream.mjs` now rewrites `README.md` and `README.en.md`, so a future bump keeps both editions in step.
+- `npm run check` passes.
+
 ## [0.26.3] - 2026-11-27
 
 Re-pinned to upstream `@tintinweb/pi-subagents@0.26.3` (from 0.26.2). The facade (`index.ts`) is unchanged: all four upstream tool names and their schema dispatch remain compatible.
