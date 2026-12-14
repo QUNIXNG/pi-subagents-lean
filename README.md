@@ -1,10 +1,10 @@
-# pi-subagents-lean (upstream 0.26.3)
+# pi-subagents-lean (upstream 0.27.0)
 
 <!-- token-benchmark:summary:start -->
-> **Token 基准：Lean 276，上游 `@tintinweb/pi-subagents@0.26.3` 8,936 — 少 96.9%。**
+> **Token 基准：Lean 276，上游 `@tintinweb/pi-subagents@0.27.0` 8,927 — 少 96.9%。**
 <!-- token-benchmark:summary:end -->
 
-**启动优化：**首次执行工作流时才加载执行器和宿主适配器。会话、工具和任务回报事件仍在启动时注册。 安装脚本仅修改扩展目录内校验通过的 @tintinweb/pi-subagents@0.26.3 入口。共享依赖、校验不符或禁用安装脚本时，保留上游行为。
+**启动优化：**首次执行工作流时才加载执行器和宿主适配器。会话、工具和任务回报事件仍在启动时注册。 安装脚本仅修改扩展目录内校验通过的 @tintinweb/pi-subagents@0.27.0 入口。共享依赖、校验不符或禁用安装脚本时，保留上游行为。
 
 [English](README.en.md)
 
@@ -17,12 +17,12 @@
 
 | 变体 | 工具与提示词贡献 | 合计 |
 |---|---|---:|
-| Lean `pi-subagents-lean@0.26.3` | `subagent` (276) | **276** |
-| 上游 `@tintinweb/pi-subagents@0.26.3` | `Agent` (2,550) + `SubagentWorkflow` (6,020) + `get_subagent_result` (183) + `steer_subagent` (183) | **8,936** |
+| Lean `pi-subagents-lean@0.27.0` | `subagent` (276) | **276** |
+| 上游 `@tintinweb/pi-subagents@0.27.0` | `Agent` (2,541) + `SubagentWorkflow` (6,020) + `get_subagent_result` (183) + `steer_subagent` (183) | **8,927** |
 
-省 **8,660 token（96.9%）**。
+省 **8,651 token（96.9%）**。
 
-测量条件：Pi 1.5.2，独立临时进程、空工作目录与空配置。不含内置工具、技能、上下文文件、会话历史、用户消息、其他扩展、运行时 UI 与斜杠命令；含 `before_agent_start` 追加的内容。Token 是按 `ceil(字符数 / 4)` 的固定字符代理估算，不是供应商分词器账单值。
+测量条件：Pi 1.10.0，在同一进程内分别使用独立的临时工作目录和空配置。不含内置工具、技能、上下文文件、会话历史、用户消息、其他扩展、运行时 UI 与斜杠命令；含 `before_agent_start` 追加的内容。Token 是按 `ceil(字符数 / 4)` 的固定字符代理估算，不是供应商分词器账单值。
 <!-- token-benchmark:benchmark:end -->
 
 ## 核心特性
@@ -83,7 +83,7 @@ subagent
 
 ## 版本
 
-上游运行时钉在 `@tintinweb/pi-subagents@0.26.3`，要求 Pi 1.1.0 或更新。
+上游运行时钉在 `@tintinweb/pi-subagents@0.27.0`，要求 Pi 1.1.0 或更新。
 
 ## 开发
 

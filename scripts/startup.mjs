@@ -10,11 +10,11 @@ const digest = source => createHash('sha256').update(source).digest('hex');
 function install() {
   if (realpathSync(target) !== target || statSync(target).nlink !== 1) return false;
   const manifest = resolve(root, 'node_modules/@tintinweb/pi-subagents/package.json');
-  if (JSON.parse(readFileSync(manifest, 'utf8')).version !== '0.26.3') return false;
+  if (JSON.parse(readFileSync(manifest, 'utf8')).version !== '0.27.0') return false;
   const original = readFileSync(target, 'utf8');
-  const expected = 'c1f1a23be784634983b6cab15770bb99ae8edf23f7c5df77cba0b4e2557db1dd';
+  const expected = '620f9189eff302c6f9a3d1b5c9ff8157fe597f9dc46231a42e53366579f8653b';
   if (digest(original) === expected) return true;
-  if (digest(original) !== 'dccb729d4dd177de4ba4a91dfb2d1b4d1d69e90cf8ac7ded8ef022e158cf520b') return false;
+  if (digest(original) !== '4572d5228c402488a7927854ca0c776eae7ed759f4f2dc9b747c05beb0f3b763') return false;
 
   const patched = original
     .replace(`import { createWorkflowHost } from "./workflow/host.js";

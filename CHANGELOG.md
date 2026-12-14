@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.27.0] - 2026-12-14
+
+Pin `@tintinweb/pi-subagents` to 0.27.0 and refresh both checksums for the optional workflow startup patch. The single `subagent` tool is unchanged.
+
+New persisted child sessions are grouped under the parent by default. Set `sessionLayout` to `flat` to keep the previous layout. Interrupted background runs are reported on the next message, not restarted automatically. A child aborted by its own extension now fails instead of completing.
+
 ## [0.26.5] - 2026-12-14
 
 Load the workflow runtime and host adapter on first execution. Session, tool and notification handlers still register at startup. The optional postinstall patch targets only a private copy of @tintinweb/pi-subagents@0.26.3 with the expected checksum.

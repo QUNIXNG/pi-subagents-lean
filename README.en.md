@@ -1,10 +1,10 @@
-# pi-subagents-lean (upstream 0.26.3)
+# pi-subagents-lean (upstream 0.27.0)
 
 <!-- token-benchmark:summary:start -->
-> **Token benchmark: Lean 276, upstream `@tintinweb/pi-subagents@0.26.3` 8,936 — 96.9% fewer.**
+> **Token benchmark: Lean 276, upstream `@tintinweb/pi-subagents@0.27.0` 8,927 — 96.9% fewer.**
 <!-- token-benchmark:summary:end -->
 
-**Startup:** Load the workflow runtime and host adapter on first execution. Session, tool and notification handlers still register at startup. The postinstall script patches only the local, checksum-verified @tintinweb/pi-subagents@0.26.3 entry. Shared dependencies, mismatches or disabled install scripts leave upstream behavior in place.
+**Startup:** Load the workflow runtime and host adapter on first execution. Session, tool and notification handlers still register at startup. The postinstall script patches only the local, checksum-verified @tintinweb/pi-subagents@0.27.0 entry. Shared dependencies, mismatches or disabled install scripts leave upstream behavior in place.
 
 A lightweight Pi wrapper for [`@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents). The full upstream subagent engine is preserved — discovery, spawning, background execution, result retrieval, steering, lifecycle handling — and every agent operation is condensed into one compact tool schema.
 
@@ -15,11 +15,11 @@ With only this extension enabled, its recurring model-facing initialization cont
 
 | Variant | Tool and prompt contribution | Total |
 | --- | --- | ---: |
-| Lean `pi-subagents-lean@0.26.3` | `subagent` (276) | **276** |
-| Upstream `@tintinweb/pi-subagents@0.26.3` | `Agent` (2,550) + `SubagentWorkflow` (6,020) + `get_subagent_result` (183) + `steer_subagent` (183) | **8,936** |
+| Lean `pi-subagents-lean@0.27.0` | `subagent` (276) | **276** |
+| Upstream `@tintinweb/pi-subagents@0.27.0` | `Agent` (2,541) + `SubagentWorkflow` (6,020) + `get_subagent_result` (183) + `steer_subagent` (183) | **8,927** |
 
-This saves **8,660 tokens (96.9%)**.
-Measured with Pi 1.5.2 in separate temporary processes with empty working directories and configuration. Built-in tools, skills, context files, session history, user messages, unrelated extensions, runtime UI, and slash commands are excluded; `before_agent_start` additions are included. Tokens are a fixed character-proxy estimate using `ceil(characters / 4)`, not provider tokenizer billing.
+This saves **8,651 tokens (96.9%)**.
+Measured with Pi 1.10.0 in one process with separate empty working directories and configurations. Built-in tools, skills, context files, session history, user messages, unrelated extensions, runtime UI, and slash commands are excluded; `before_agent_start` additions are included. Tokens are a fixed character-proxy estimate using `ceil(characters / 4)`, not provider tokenizer billing.
 <!-- token-benchmark:benchmark:end -->
 
 ## Core features
@@ -73,7 +73,7 @@ Upstream ships `general-purpose`, `Explore`, and `Plan`; your environment may lo
 
 ## Version
 
-Upstream runtime pinned to `@tintinweb/pi-subagents@0.26.3`, which requires Pi 1.1.0 or newer.
+Upstream runtime pinned to `@tintinweb/pi-subagents@0.27.0`, which requires Pi 1.1.0 or newer.
 
 ## Development
 
