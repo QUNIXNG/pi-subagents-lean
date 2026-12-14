@@ -4,6 +4,8 @@
 > **Token 基准：Lean 276，上游 `@tintinweb/pi-subagents@0.26.3` 8,936 — 少 96.9%。**
 <!-- token-benchmark:summary:end -->
 
+**启动优化：**首次执行工作流时才加载执行器和宿主适配器。会话、工具和任务回报事件仍在启动时注册。 安装脚本仅修改扩展目录内校验通过的 @tintinweb/pi-subagents@0.26.3 入口。共享依赖、校验不符或禁用安装脚本时，保留上游行为。
+
 [English](README.en.md)
 
 给 [`@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents) 的一层轻量外壳。上游子代理引擎完整保留——发现、启动、后台执行、取结果、干预（steer）、生命周期处理都不动——只把所有代理操作压成一个紧凑的工具 schema。

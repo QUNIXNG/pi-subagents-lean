@@ -4,6 +4,8 @@
 > **Token benchmark: Lean 276, upstream `@tintinweb/pi-subagents@0.26.3` 8,936 — 96.9% fewer.**
 <!-- token-benchmark:summary:end -->
 
+**Startup:** Load the workflow runtime and host adapter on first execution. Session, tool and notification handlers still register at startup. The postinstall script patches only the local, checksum-verified @tintinweb/pi-subagents@0.26.3 entry. Shared dependencies, mismatches or disabled install scripts leave upstream behavior in place.
+
 A lightweight Pi wrapper for [`@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents). The full upstream subagent engine is preserved — discovery, spawning, background execution, result retrieval, steering, lifecycle handling — and every agent operation is condensed into one compact tool schema.
 
 ## Context footprint

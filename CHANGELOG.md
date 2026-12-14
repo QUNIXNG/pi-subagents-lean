@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.26.5] - 2026-12-14
+
+Load the workflow runtime and host adapter on first execution. Session, tool and notification handlers still register at startup. The optional postinstall patch targets only a private copy of @tintinweb/pi-subagents@0.26.3 with the expected checksum.
+
 ## [0.26.4] - 2026-11-29
 
 Documentation only. The pin, the facade, and the tool surface are unchanged.
